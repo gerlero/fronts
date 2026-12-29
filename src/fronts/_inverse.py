@@ -208,6 +208,9 @@ def sorptivity(
     b : None or float, optional
         Boundary value :math:`\theta_b`. If not given, it is taken as
         ``samples[0]``.
+    ob : float, optional
+        Value of the Boltzmann variable :math:`o_b` at the boundary.
+        The default is zero.
 
     Returns
     -------
@@ -221,8 +224,7 @@ def sorptivity(
     pp. 257-264.
     """
     o = np.insert(o, 0, ob)
-    if b is not None:
-        samples = np.insert(samples, 0, b)
+    samples = np.insert(samples, 0, samples[0] if b is None else b)
 
     if i is None:
         i = samples[-1]
