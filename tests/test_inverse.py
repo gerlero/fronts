@@ -33,3 +33,11 @@ def test_sorptivity() -> None:
     assert fronts.sorptivity(o=o, samples=np.exp(-o), i=0, b=1) == pytest.approx(
         1, abs=5e-3
     )
+
+
+def test_sorptivity_default_boundary_value() -> None:
+    o = np.array([2.0, 3.0, 5.0])
+    samples = np.array([5.0, 3.0, 1.0])
+
+    # With b=5 and i=1, the three intervals contribute 4, 3, and 2.
+    assert fronts.sorptivity(o=o, samples=samples, ob=1) == pytest.approx(9)
